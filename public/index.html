@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock Paper Scissors (Sockets)</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="title">The Rock Paper Scissors Game</div>
+        <div class="subtitle"></div>
+      </header>
+
+      <main class="card">
+        <!-- Screen 1: Landing / Room Selection -->
+        <section id="screen-landing" class="screen">
+          <h2>Create room</h2>
+
+          <div class="row">
+            <div class="col">
+              <label class="label"></label>
+              <div class="inline">
+                <input
+                  id="create-room-id"
+                  class="input"
+                  placeholder="room name"
+                />
+                <button id="btn-create" class="btn primary">Create</button>
+              </div>
+              <div class="hint">The room name must be unique.</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label class="label">Available rooms</label>
+              <div id="rooms" class="rooms"></div>
+              <div class="hint">
+                Click Join.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Screen 2: Game Screen -->
+        <section id="screen-game" class="screen hidden">
+          <h2>Game</h2>
+
+          <div class="row">
+            <div class="col">
+              <div class="kpi">
+                <span class="kpi-label">Room</span>
+                <span id="kpi-room" class="kpi-value">-</span>
+              </div>
+            </div>
+            <div class="col right">
+              <button id="btn-leave" class="btn">Leave</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label class="label">Your alias</label>
+              <div class="inline">
+                <input id="alias" class="input" placeholder="Alias" />
+                <button id="btn-alias" class="btn primary">Save</button>
+              </div>
+              <div class="hint">Max 18 chars.</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label class="label">Choose one option</label>
+              <div class="choices">
+                <button data-choice="rock" class="btn choice">Rock</button>
+                <button data-choice="paper" class="btn choice">Paper</button>
+                <button data-choice="scissors" class="btn choice">
+                  Scissors
+                </button>
+              </div>
+              <div id="choice-status" class="status">No choice yet.</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label class="label">Room status</label>
+              <div id="room-status" class="status">Waiting…</div>
+              <div id="countdown" class="countdown hidden"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Screen 3: Result / Admin Screen -->
+        <section id="screen-result" class="screen hidden">
+          <h2>Result</h2>
+
+          <div id="result" class="result"></div>
+
+          <div class="row">
+            <div class="col">
+              <button id="btn-restart" class="btn primary">Restart</button>
+              <button id="btn-back" class="btn">Back to landing</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="toast" class="toast hidden"></div>
+      </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
+
